@@ -3,46 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prénom Nom — Mathématiques</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 760px;
-      margin: 2.5rem auto;
-      padding: 0 1.2rem;
-      line-height: 1.6;
-      color: #222;
-    }
-    h1, h2 { color: #111; }
-    h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: 0.2rem; }
-    a { color: #0b57d0; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    ul { padding-left: 1.2rem; }
-  </style>
+  <title>Jules Flin — Mathématiques appliquées</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Prénom Nom</h1>
-  <p>
-    ATER en mathématiques — Université / Laboratoire<br>
-    Thèmes de recherche : <em>votre domaine (ex. analyse, géométrie, probabilités)</em>.<br>
-    Contact : <code>prenom.nom [at] universite.fr</code>
-  </p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Jules Flin</a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="active" href="index.html">Accueil</a>
+        <a href="recherche.html">Recherche</a>
+        <a href="enseignements.html">Enseignements</a>
+        <a href="parcours.html">Parcours</a>
+        <a href="galerie.html">Galerie</a>
+      </nav>
+    </div>
+  </header>
 
-  <p>
-    <a href="fichiers/cv.pdf">CV (PDF)</a> ·
-    <a href="https://hal.science/">HAL</a> ·
-    <a href="https://orcid.org/">ORCID</a>
-  </p>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="role">Docteur en mathématiques appliquées, ATER à l'IECL (Université de Lorraine), agrégé de mathématiques.</p>
+      <figure>
+        <img src="images/brownien-quadrant.png" alt="Trajectoire d'un mouvement brownien réfléchi dans le quadrant">
+        <figcaption>Exemple de trajectoire d'un mouvement brownien réfléchi dans le quadrant \(\mathbb{R}_+^2\).</figcaption>
+      </figure>
+      <figure>
+        <img src="images/trois-particules.png" alt="Système de trois particules">
+        <figcaption>Système de trois particules dont le <em>gap-process</em> a même loi qu'un mouvement brownien réfléchi.</figcaption>
+      </figure>
+    </aside>
 
-  <h2>Recherche</h2>
-  <ul>
-    <li><strong>Thèse de doctorat (2026)</strong> : <em>Titre de votre thèse</em> — <a href="fichiers/these.pdf">PDF</a></li>
-    <li><strong>Prépublication</strong> : <em>Titre de l'article</em> — <a href="https://arxiv.org/">arXiv</a></li>
-  </ul>
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Bienvenue sur ma page personnelle</h1>
+          <p>
+            Je suis <strong>ATER en mathématiques appliquées</strong> à l'<strong>Institut Élie Cartan de Lorraine (IECL)</strong>,
+            Université de Lorraine (Nancy), au sein de l'équipe Probabilités et Statistique.
+          </p>
+          <p>
+            J'ai soutenu ma thèse de doctorat le 24 septembre 2026 à <strong>Télécom SudParis</strong> (Institut Polytechnique de Paris,
+            laboratoire SAMOVAR), intitulée <em>« Invariants de Tutte, problèmes frontière et mouvement brownien réfléchi »</em>,
+            sous la direction de Sandro Franceschi et Marie Albenque.
+          </p>
+          <p>
+            Mes recherches portent sur la combinatoire, les probabilités et le calcul stochastique, en particulier l'utilisation
+            de méthodes analytiques (<strong>invariants de Tutte</strong>) pour l'étude de processus stochastiques réfléchis et de
+            systèmes de particules en interaction.
+          </p>
+          <ul>
+            <li><a href="recherche.html">Recherche</a> : publications, prépublications, thèse, exposés et vulgarisation.</li>
+            <li><a href="enseignements.html">Enseignements</a> : service ATER (192 h), missions doctorales, colles et tutorat.</li>
+            <li><a href="fichiers/cv.pdf">CV détaillé (PDF)</a> et <a href="parcours.html">parcours / responsabilités</a>.</li>
+            <li><a href="galerie.html">Galerie</a> : simulations et illustrations.</li>
+          </ul>
+        </div>
+        <img class="portrait" src="images/portrait-tableau.jpg" alt="Jules Flin écrivant au tableau">
+      </section>
 
-  <h2>Enseignement</h2>
-  <ul>
-    <li><strong>2026–2027</strong> : L2 Analyse — <a href="fichiers/td1.pdf">TD 1</a>, <a href="fichiers/td2.pdf">TD 2</a></li>
-  </ul>
+      <h2>Liens utiles &amp; identifiants</h2>
+      <div class="links-row">
+        <a class="pill" href="https://hal.science/" target="_blank" rel="noopener">HAL</a>
+        <a class="pill" href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>
+        <a class="pill" href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+        <a class="pill" href="https://www.researchgate.net/" target="_blank" rel="noopener">ResearchGate</a>
+        <a class="pill" href="fichiers/cv.pdf">CV (PDF)</a>
+      </div>
+
+      <h2>Contact</h2>
+      <div class="card">
+        <p style="margin:0;">
+          <strong>Institut Élie Cartan de Lorraine (IECL)</strong> — Université de Lorraine, Nancy<br>
+          Courriel : <a href="mailto:jules.flin@univ-lorraine.fr">jules.flin@univ-lorraine.fr</a>
+        </p>
+      </div>
+
+      <div class="resyst">
+        <img src="images/resyst.png" alt="RESYST — Reflected Stochastic Systems">
+      </div>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </body>
 </html>
