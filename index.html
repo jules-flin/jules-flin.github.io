@@ -8,8 +8,132 @@
   <title>Jules Flin — Mathématiques appliquées</title>
   <link rel="stylesheet" href="style.css">
 </head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Jules Flin</a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="active" href="index.html">Accueil</a>
+        <a href="recherche.html">Recherche</a>
+        <a href="enseignements.html">Enseignements</a>
+        <a href="parcours.html">Parcours</a>
+      </nav>
+    </div>
+  </header>
 
-<script>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="role">Docteur en mathématiques appliquées, ATER à l'IECL (<a href="https://www.univ-lorraine.fr/" target="_blank" rel="noopener">Université de Lorraine</a>), agrégé de mathématiques.</p>
+
+      <div class="card">
+        <strong>Contact</strong>
+        <p style="margin:0.4rem 0 0;font-size:0.9rem;">
+          <a href="https://iecl.univ-lorraine.fr/" target="_blank" rel="noopener">IECL</a> — Bureau 103<br>
+          Nancy, France<br>
+          <code>jules.flin[at]univ-lorraine.fr</code>
+        </p>
+      </div>
+
+      <div class="card">
+        <strong>Accès rapide</strong>
+        <ul style="padding-left:1.1rem;margin:0.45rem 0 0;font-size:0.9rem;">
+          <li><a href="fichiers/cv.pdf">CV (PDF)</a></li>
+          <li><a href="recherche.html#these">Manuscrit de thèse</a></li>
+          <li><a href="enseignements.html">Service ATER (192 h)</a></li>
+          <li><a href="parcours.html">Parcours &amp; jurys</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <strong>En bref</strong>
+        <ul style="padding-left:1.1rem;margin:0.45rem 0 0;font-size:0.88rem;color:var(--muted);">
+          <li>Thèse soutenue le 24 sept. 2026</li>
+          <li>Équipe Probabilités &amp; Statistique</li>
+          <li>Exposé à l'IECL (nov. 2026)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <strong>Brownien réfléchi (comète)</strong>
+        <canvas id="rbm-canvas" width="210" height="210" style="width:100%;height:auto;display:block;margin-top:0.5rem;border:1px solid var(--border);border-radius:4px;"></canvas>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-top:0.45rem;font-size:0.8rem;color:var(--muted);">
+          <span>Quart de plan récurrent</span>
+          <span style="display:flex;gap:0.35rem;">
+            <button id="rbm-toggle" type="button" style="font:inherit;color:var(--accent);background:none;border:1px solid var(--border);border-radius:4px;padding:0.15rem 0.5rem;cursor:pointer;">Pause</button>
+            <button id="rbm-reset" type="button" style="font:inherit;color:var(--muted);background:none;border:1px solid var(--border);border-radius:4px;padding:0.15rem 0.5rem;cursor:pointer;">Relancer</button>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Bienvenue sur ma page personnelle</h1>
+          <p>
+            Je suis <strong>ATER en mathématiques appliquées</strong> à l'<a href="https://iecl.univ-lorraine.fr/" target="_blank" rel="noopener">Institut Élie Cartan de Lorraine (IECL)</a>,
+            <a href="https://www.univ-lorraine.fr/" target="_blank" rel="noopener">Université de Lorraine</a> (Nancy), au sein de l'équipe Probabilités et Statistique.
+          </p>
+          <p>
+            J'ai soutenu ma thèse de doctorat le 24 septembre 2026 à <a href="https://www.telecom-sudparis.eu/" target="_blank" rel="noopener">Télécom SudParis</a>
+            (<a href="https://www.ip-paris.fr/" target="_blank" rel="noopener">Institut Polytechnique de Paris</a>,
+            laboratoire <a href="https://www.samo.paris/" target="_blank" rel="noopener">SAMOVAR</a>), intitulée
+            <em>« Invariants de Tutte, problèmes frontière et mouvement brownien réfléchi »</em>,
+            sous la direction de Sandro Franceschi et Marie Albenque.
+          </p>
+          <p>
+            Mes recherches portent sur les probabilités et le calcul stochastique, en particulier l'utilisation
+            de méthodes analytiques (<strong>invariants de Tutte</strong>) pour l'étude de processus stochastiques réfléchis et de
+            systèmes de particules en interaction.
+          </p>
+          <ul>
+            <li><a href="recherche.html">Recherche</a> : publications, prépublications, thèse, exposés et vulgarisation.</li>
+            <li><a href="enseignements.html">Enseignements</a> : service ATER (192 h), missions doctorales, colles et tutorat.</li>
+            <li><a href="fichiers/cv.pdf">CV détaillé (PDF)</a> et <a href="parcours.html">parcours / responsabilités</a>.</li>
+          </ul>
+        </div>
+        <img class="portrait" src="images/portrait-tableau.jpg" alt="Jules Flin écrivant au tableau">
+      </section>
+
+      <h2>Liens utiles &amp; identifiants</h2>
+      <div class="logo-grid">
+        <a class="logo-tile" href="https://hal.science/search/index?q=*&authIdPerson_i=1366367" target="_blank" rel="noopener">
+          <img src="images/logo-hal.png" alt="HAL">
+          <span>HAL</span>
+        </a>
+        <a class="logo-tile" href="https://arxiv.org/search/math?searchtype=author&query=Flin,+J" target="_blank" rel="noopener">
+          <img src="images/logo-arxiv.png" alt="arXiv">
+          <span>arXiv</span>
+        </a>
+        <a class="logo-tile" href="https://orcid.org/0009-0008-0012-1546" target="_blank" rel="noopener">
+          <img src="images/logo-orcid.png" alt="ORCID">
+          <span>ORCID</span>
+        </a>
+        <a class="logo-tile" href="https://scholar.google.com/citations?hl=fr&user=ZaO6hecAAAAJ" target="_blank" rel="noopener">
+          <img src="images/logo-scholar.png" alt="Google Scholar">
+          <span>Google Scholar</span>
+        </a>
+        <a class="logo-tile" href="https://www.researchgate.net/profile/Jules-Flin" target="_blank" rel="noopener">
+          <img src="images/logo-researchgate.png" alt="ResearchGate">
+          <span>ResearchGate</span>
+        </a>
+        <a class="logo-tile" href="fichiers/cv.pdf">
+          <img src="images/logo-cv.png" alt="CV PDF">
+          <span>CV (PDF)</span>
+        </a>
+      </div>
+
+      <h2>Contact</h2>
+      <div class="card">
+        <p style="margin:0;">
+          <strong><a href="https://iecl.univ-lorraine.fr/" target="_blank" rel="noopener">Institut Élie Cartan de Lorraine (IECL)</a></strong> — Bureau 103, <a href="https://www.univ-lorraine.fr/" target="_blank" rel="noopener">Université de Lorraine</a>, Nancy<br>
+          Courriel : <code>jules.flin[at]univ-lorraine.fr</code>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
     (function () {
       const canvas = document.getElementById("rbm-canvas");
       const toggleBtn = document.getElementById("rbm-toggle");
@@ -27,7 +151,7 @@
       const scale = 34;
       const maxTrail = 140;
 
-      // Dérive négative / nulle et angles de réflexion oblique (régime récurrent)
+      // Dérive négative et angles de réflexion oblique (régime récurrent)
       const driftX = -0.35;
       const driftY = -0.35;
       const angle1 = 0.35; // poussée vers l'intérieur depuis l'axe y = 0
@@ -156,97 +280,6 @@
       reset();
       loop();
     })();
-</script>
-
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">Jules Flin</a>
-      <nav class="nav" aria-label="Navigation principale">
-        <a class="active" href="index.html">Accueil</a>
-        <a href="recherche.html">Recherche</a>
-        <a href="enseignements.html">Enseignements</a>
-        <a href="parcours.html">Parcours</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="layout">
-    <aside class="sidebar">
-      <p class="role">Docteur en mathématiques appliquées, ATER à l'IECL (Université de Lorraine), agrégé de mathématiques.</p>
-      <div class="card">
-        <strong>Contact</strong>
-        <p style="margin:0.4rem 0 0;font-size:0.9rem;">
-          IECL — Bureau 103<br>
-          Université de Lorraine, Nancy<br>
-          <a href="mailto:jules.flin@univ-lorraine.fr">jules.flin@univ-lorraine.fr</a>
-        </p>
-      </div>
-    </aside>
-
-    <main>
-      <section class="hero">
-        <div>
-          <h1>Bienvenue sur ma page personnelle</h1>
-          <p>
-            Je suis <strong>ATER en mathématiques appliquées</strong> à l'<strong>Institut Élie Cartan de Lorraine (IECL)</strong>,
-            Université de Lorraine (Nancy), au sein de l'équipe Probabilités et Statistique.
-          </p>
-          <p>
-            J'ai soutenu ma thèse de doctorat le 24 septembre 2026 à <strong>Télécom SudParis</strong> (Institut Polytechnique de Paris,
-            laboratoire SAMOVAR), intitulée <em>« Invariants de Tutte, problèmes frontière et mouvement brownien réfléchi »</em>,
-            sous la direction de Sandro Franceschi et Marie Albenque.
-          </p>
-          <p>
-            Mes recherches portent sur les probabilités et le calcul stochastique, en particulier l'utilisation
-            de méthodes analytiques (<strong>invariants de Tutte</strong>) pour l'étude de processus stochastiques réfléchis et de
-            systèmes de particules en interaction.
-          </p>
-          <ul>
-            <li><a href="recherche.html">Recherche</a> : publications, prépublications, thèse, exposés et vulgarisation.</li>
-            <li><a href="enseignements.html">Enseignements</a> : service ATER (192 h), missions doctorales, colles et tutorat.</li>
-            <li><a href="fichiers/cv.pdf">CV détaillé (PDF)</a> et <a href="parcours.html">parcours / responsabilités</a>.</li>
-          </ul>
-        </div>
-        <img class="portrait" src="images/portrait-tableau.jpg" alt="Jules Flin">
-      </section>
-
-      <h2>Liens utiles</h2>
-      <div class="logo-grid">
-        <a class="logo-tile" href="https://hal.science/search/index?q=*&authIdPerson_i=1366367" target="_blank" rel="noopener">
-          <img src="images/logo-hal.png" alt="HAL">
-          <span>HAL</span>
-        </a>
-        <a class="logo-tile" href="https://arxiv.org/search/math?searchtype=author&query=Flin,+J" target="_blank" rel="noopener">
-          <img src="images/logo-arxiv.png" alt="arXiv">
-          <span>arXiv</span>
-        </a>
-        <a class="logo-tile" href="https://orcid.org/0009-0008-0012-1546" target="_blank" rel="noopener">
-          <img src="images/logo-orcid.png" alt="ORCID">
-          <span>ORCID</span>
-        </a>
-        <a class="logo-tile" href="https://scholar.google.com/citations?hl=fr&user=ZaO6hecAAAAJ" target="_blank" rel="noopener">
-          <img src="images/logo-scholar.png" alt="Google Scholar">
-          <span>Google Scholar</span>
-        </a>
-        <a class="logo-tile" href="https://www.researchgate.net/profile/Jules-Flin" target="_blank" rel="noopener">
-          <img src="images/logo-researchgate.png" alt="ResearchGate">
-          <span>ResearchGate</span>
-        </a>
-        <a class="logo-tile" href="fichiers/cv.pdf">
-          <img src="images/logo-cv.png" alt="CV PDF">
-          <span>CV (PDF)</span>
-        </a>
-      </div>
-
-      <h2>Contact</h2>
-      <div class="card">
-        <p style="margin:0;">
-          <strong>Institut Élie Cartan de Lorraine (IECL)</strong> — Bureau 103, Université de Lorraine, Nancy<br>
-          Courriel : <a href="mailto:jules.flin@univ-lorraine.fr">jules.flin@univ-lorraine.fr</a>
-        </p>
-      </div>
-    </main>
-  </div>
+  </script>
 </body>
 </html>
