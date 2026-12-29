@@ -139,13 +139,12 @@ h2 {
   max-width: 84px;
   object-fit: contain;
   display: block;
-  background: #ffffff;
-  padding: 3px 5px;
-  border-radius: 4px;
 }
 
-@media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; }
-  .hero { grid-template-columns: 1fr; }
-  .hero .portrait { max-width: 260px; }
+@media (prefers-color-scheme: dark) {
+  .logo-tile img.needs-light-bg {
+    background: #ffffff;
+    padding: 3px 5px;
+    border-radius: 4px;
+  }
 }
