@@ -33,7 +33,7 @@
       <div class="card" style="text-align:center;">
         <canvas id="rbm-canvas" width="210" height="210" style="width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;background:#ffffff;"></canvas>
         <div style="margin-top:0.65rem;">
-          <button id="rbm-toggle" type="button" aria-label="Lancer la trajectoire" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);background:var(--bg);color:var(--accent);font-size:0.9rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">&#9654;</button>
+          <button id="rbm-toggle" type="button" aria-label="Mettre en pause la trajectoire" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);background:var(--bg);color:var(--accent);font-size:0.9rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">&#10074;&#10074;</button>
         </div>
         <p style="margin:0.55rem 0 0;font-size:0.82rem;color:var(--muted);font-style:italic;">
           Une trajectoire d'un mouvement brownien réfléchi dans un quadrant
@@ -43,7 +43,7 @@
       <div class="card" style="text-align:center;">
         <canvas id="rank-canvas" width="210" height="210" style="width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;background:#ffffff;"></canvas>
         <div style="margin-top:0.65rem;">
-          <button id="rank-toggle" type="button" aria-label="Lancer la simulation" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);background:var(--bg);color:var(--accent);font-size:0.9rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">&#9654;</button>
+          <button id="rank-toggle" type="button" aria-label="Mettre en pause la simulation" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);background:var(--bg);color:var(--accent);font-size:0.9rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">&#10074;&#10074;</button>
         </div>
         <p style="margin:0.55rem 0 0;font-size:0.82rem;color:var(--muted);font-style:italic;">
           Trajectoire d'un système de particules browniennes en interaction
@@ -138,7 +138,7 @@
       let x = 2.4;
       let y = 2.4;
       let trail = [[x, y]];
-      let running = false;
+      let running = true;
 
       function gaussian() {
         let u = 0, v = 0;
@@ -171,7 +171,6 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        // Axe vertical + flèche vers le haut
         ctx.beginPath();
         ctx.moveTo(originX, originY);
         ctx.lineTo(originX, topY);
@@ -184,7 +183,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Axe horizontal + flèche vers la droite
         ctx.beginPath();
         ctx.moveTo(originX, originY);
         ctx.lineTo(rightX, originY);
@@ -307,15 +305,12 @@
       const dt = 0.035;
       const sqrtDt = Math.sqrt(dt);
 
-      // Paramètres par rang : [min, médiane, max]
       const drifts = [0.95, 0.0, -0.95];
       const sigmas = [0.75, 0.65, 0.85];
-
-      // Couleurs par rang : bleu (min), vert (médiane), rouge (max)
       const rankColors = ["#0969da", "#1a7f37", "#9e1b24"];
 
       let step = 0;
-      let running = false;
+      let running = true;
       let finished = false;
       let positions = [0, 0, 0];
       let history = [];
@@ -354,7 +349,6 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        // Axe vertical + flèche vers le haut
         ctx.beginPath();
         ctx.moveTo(padLeft, originY);
         ctx.lineTo(padLeft, topY);
@@ -367,7 +361,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Axe horizontal + flèche vers la droite
         ctx.beginPath();
         ctx.moveTo(padLeft, originY);
         ctx.lineTo(rightX, originY);
@@ -456,14 +449,13 @@
         } else {
           running = !running;
           if (running && history.length === 0) {
-            positions = [-0.6, 0.0, 0.6];
-            history = [positions.slice().sort((a, b) => a - b)];
+            resetSim();
           }
         }
         updateButton();
       });
 
-      drawAxes();
+      resetSim();
       updateButton();
       loop();
     })();
