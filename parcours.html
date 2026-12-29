@@ -1,12 +1,33 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="icon" type="image/png" sizes="128x128" href="images/logo-hal.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Parcours de Jules Flin : situation professionnelle, formation, responsabilités collectives et jurys.">
   <title>Parcours — Jules Flin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239e1b24'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23fff'%3EJF%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .sidebar .logo-grid {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin-top: 0;
+    }
+
+    .sidebar .logo-tile {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+
+    .sidebar .logo-tile img {
+      height: 24px;
+      max-width: 48px;
+      flex-shrink: 0;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -16,54 +37,84 @@
         <a href="index.html">Accueil</a>
         <a href="recherche.html">Recherche</a>
         <a href="enseignements.html">Enseignements</a>
-        <a href="parcours.html">Parcours</a>
+        <a class="active" href="parcours.html">Parcours</a>
       </nav>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar">
-      <p class="role">Docteur en mathématiques appliquées, ATER à l'IECL (bureau 103).</p>
-      <div class="card">
-        <a href="fichiers/cv.pdf">Télécharger le CV complet (PDF)</a>
+      <div class="logo-grid">
+        <a class="logo-tile" href="https://hal.science/search/index?q=*&authIdPerson_i=1366367" target="_blank" rel="noopener">
+          <img src="images/logo-hal.png" alt="HAL">
+          <span>HAL</span>
+        </a>
+        <a class="logo-tile" href="https://arxiv.org/search/math?searchtype=author&query=Flin,+J" target="_blank" rel="noopener">
+          <img src="images/logo-arxiv.png" alt="arXiv">
+          <span>arXiv</span>
+        </a>
+        <a class="logo-tile" href="https://orcid.org/0009-0008-0012-1546" target="_blank" rel="noopener">
+          <img src="images/logo-orcid.png" alt="ORCID">
+          <span>ORCID</span>
+        </a>
+        <a class="logo-tile" href="https://scholar.google.com/citations?hl=fr&user=ZaO6hecAAAAJ" target="_blank" rel="noopener">
+          <img src="images/logo-scholar.png" alt="Google Scholar">
+          <span>Google Scholar</span>
+        </a>
+        <a class="logo-tile" href="https://www.researchgate.net/profile/Jules-Flin" target="_blank" rel="noopener">
+          <img src="images/logo-researchgate.png" alt="ResearchGate">
+          <span>ResearchGate</span>
+        </a>
+        <a class="logo-tile" href="fichiers/cv.pdf">
+          <img src="images/logo-cv.png" alt="CV PDF">
+          <span>CV (PDF)</span>
+        </a>
       </div>
     </aside>
 
     <main>
-      <h1>Parcours &amp; responsabilités</h1>
+      <h1>Parcours et responsabilités</h1>
 
       <h2>Situation professionnelle</h2>
-      <ul>
-        <li><strong>2026–2027</strong> — Attaché Temporaire d'Enseignement et de Recherche (ATER), Université de Lorraine — Institut Élie Cartan de Lorraine (IECL), Nancy (équipe Probabilités et Statistique, service de 192 h).</li>
-        <li><strong>2023–2026</strong> — Doctorant en mathématiques appliquées, Télécom SudParis — Institut Polytechnique de Paris, laboratoire SAMOVAR (mission d'enseignement 64 h/an).</li>
-      </ul>
+      <div class="card">
+        <ul style="margin:0;padding-left:1.2rem;">
+          <li><strong>2026–2027</strong> — Attaché Temporaire d'Enseignement et de Recherche (ATER), <a href="https://www.univ-lorraine.fr/" target="_blank" rel="noopener">Université de Lorraine</a> — <a href="https://iecl.univ-lorraine.fr/" target="_blank" rel="noopener">Institut Élie Cartan de Lorraine (IECL)</a>, Nancy (équipe Probabilités et Statistique, service de 192 h).</li>
+          <li><strong>2023–2026</strong> — Doctorant en mathématiques appliquées, <a href="https://www.telecom-sudparis.eu/" target="_blank" rel="noopener">Télécom SudParis</a> — <a href="https://www.ip-paris.fr/" target="_blank" rel="noopener">Institut Polytechnique de Paris</a>, laboratoire <a href="https://researchportal.ip-paris.fr/fr/organisations/samovar/" target="_blank" rel="noopener">SAMOVAR</a> (mission d'enseignement 64 h/an).</li>
+        </ul>
+      </div>
 
-      <h2>Formation &amp; concours</h2>
-      <ul>
-        <li><strong>Sept. 2023 – Août 2026</strong> — Doctorat en mathématiques appliquées, Télécom SudParis / IP Paris. Thèse soutenue le 24 septembre 2026.</li>
-        <li><strong>Sept. 2017 – Juin 2023</strong> — Faculté des Sciences et Technologies, Université de Lorraine (Vandœuvre-lès-Nancy) :
-          <ul>
-            <li>Agrégation externe de mathématiques, option <em>Probabilités et Statistiques</em> (rang : 105/338).</li>
-            <li>Master Mathématiques Fondamentales et Appliquées (TB).</li>
-            <li>DU <em>Mathématiques pour la Recherche</em> (TB).</li>
-            <li>Licence de Mathématiques et CUPGE (TB) ; Baccalauréat scientifique (TB).</li>
-          </ul>
-        </li>
-      </ul>
+      <h2>Formation et concours</h2>
+      <div class="card">
+        <ul style="margin:0;padding-left:1.2rem;">
+          <li><strong>Sept. 2023 – Août 2026</strong> — Doctorat en mathématiques appliquées, Télécom SudParis / IP Paris. Thèse soutenue le 24 septembre 2026.</li>
+          <li><strong>Sept. 2017 – Juin 2023</strong> — Faculté des Sciences et Technologies, Université de Lorraine (Vandœuvre-lès-Nancy) :
+            <ul>
+              <li>Agrégation externe de mathématiques, option <em>Probabilités et Statistiques</em> (rang : 105/338).</li>
+              <li>Master Mathématiques Fondamentales et Appliquées (TB).</li>
+              <li>DU <em>Mathématiques pour la Recherche</em> (TB).</li>
+              <li>Licence de Mathématiques et CUPGE (TB) ; Baccalauréat scientifique (TB).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
 
       <h2>Responsabilités collectives</h2>
-      <ul>
-        <li><strong>2026–2027</strong> — Représentant des post-doctorant(e)s et ATER à la commission « intelligence artificielle » de l'IECL.</li>
-        <li><strong>2025–2026</strong> — Création et organisation du <em>SamDoc</em>, séminaire évryen des doctorants du SAMOVAR.</li>
-        <li><strong>2024–2026</strong> — Représentant des doctorants du laboratoire SAMOVAR (deux mandats).</li>
-        <li><strong>2023–2024</strong> — Représentant des doctorants de l'EDMH.</li>
-      </ul>
+      <div class="card">
+        <ul style="margin:0;padding-left:1.2rem;">
+          <li><strong>2026–2027</strong> — Représentant des post-doctorant(e)s et ATER à la commission « intelligence artificielle » de l'IECL.</li>
+          <li><strong>2025–2026</strong> — Création et organisation du <em>SamDoc</em>, séminaire évryen des doctorants du SAMOVAR.</li>
+          <li><strong>2024–2026</strong> — Représentant des doctorants du laboratoire SAMOVAR (deux mandats).</li>
+          <li><strong>2023–2024</strong> — Représentant des doctorants de l'EDMH.</li>
+        </ul>
+      </div>
 
       <h2>Jurys d'examens et de concours</h2>
-      <ul>
-        <li><strong>Avril 2026</strong> — Jury d'admission FISA (apprenti).</li>
-        <li><strong>Juin 2024</strong> — Admission Télécom SudParis (épreuves d'entretiens, concours Mines-Télécom).</li>
-      </ul>
+      <div class="card">
+        <ul style="margin:0;padding-left:1.2rem;">
+          <li><strong>Avril 2026</strong> — Jury d'admission FISA (apprenti).</li>
+          <li><strong>Juin 2024</strong> — Admission Télécom SudParis (épreuves d'entretiens, concours Mines-Télécom).</li>
+        </ul>
+      </div>
     </main>
   </div>
 </body>
