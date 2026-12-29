@@ -1,12 +1,78 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="icon" type="image/png" sizes="128x128" href="images/logo-hal.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recherche de Jules Flin : thèse, publications, prépublications, exposés et vulgarisation.">
   <title>Recherche — Jules Flin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239e1b24'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23fff'%3EJF%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .sidebar .logo-grid {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin-top: 0;
+    }
+
+    .sidebar .logo-tile {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+
+    .sidebar .logo-tile img {
+      height: 24px;
+      max-width: 48px;
+      flex-shrink: 0;
+    }
+
+    .pub-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1.1rem;
+      margin: 0.75rem 0;
+    }
+
+    .pub-item > summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .pub-item > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .pub-item > summary::before {
+      content: "▸ ";
+      color: var(--accent);
+      margin-right: 0.25rem;
+    }
+
+    .pub-item[open] > summary::before {
+      content: "▾ ";
+    }
+
+    .pub-meta {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 0.2rem;
+    }
+
+    .abstract {
+      margin: 0.75rem 0 0;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -14,7 +80,7 @@
       <a class="brand" href="index.html">Jules Flin</a>
       <nav class="nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="recherche.html">Recherche</a>
+        <a class="active" href="recherche.html">Recherche</a>
         <a href="enseignements.html">Enseignements</a>
         <a href="parcours.html">Parcours</a>
       </nav>
@@ -23,98 +89,113 @@
 
   <div class="layout">
     <aside class="sidebar">
-      <p class="role">Docteur en mathématiques appliquées, ATER à l'IECL (bureau 103).</p>
-      <div class="card">
-        <strong>Identifiants &amp; profils</strong>
-        <ul style="padding-left:1.1rem;margin:0.5rem 0 0;font-size:0.9rem;">
-          <li><a href="https://hal.science/search/index?q=*&authIdPerson_i=1366367" target="_blank" rel="noopener">HAL (id 1366367)</a></li>
-          <li><a href="https://arxiv.org/search/math?searchtype=author&query=Flin,+J" target="_blank" rel="noopener">arXiv</a></li>
-          <li><a href="https://orcid.org/0009-0008-0012-1546" target="_blank" rel="noopener">ORCID</a></li>
-          <li><a href="https://scholar.google.com/citations?hl=fr&user=ZaO6hecAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
-          <li><a href="https://www.researchgate.net/profile/Jules-Flin" target="_blank" rel="noopener">ResearchGate</a></li>
-        </ul>
+      <div class="logo-grid">
+        <a class="logo-tile" href="https://hal.science/search/index?q=*&authIdPerson_i=1366367" target="_blank" rel="noopener">
+          <img src="images/logo-hal.png" alt="HAL">
+          <span>HAL</span>
+        </a>
+        <a class="logo-tile" href="https://arxiv.org/search/math?searchtype=author&query=Flin,+J" target="_blank" rel="noopener">
+          <img src="images/logo-arxiv.png" alt="arXiv">
+          <span>arXiv</span>
+        </a>
+        <a class="logo-tile" href="https://orcid.org/0009-0008-0012-1546" target="_blank" rel="noopener">
+          <img src="images/logo-orcid.png" alt="ORCID">
+          <span>ORCID</span>
+        </a>
+        <a class="logo-tile" href="https://scholar.google.com/citations?hl=fr&user=ZaO6hecAAAAJ" target="_blank" rel="noopener">
+          <img src="images/logo-scholar.png" alt="Google Scholar">
+          <span>Google Scholar</span>
+        </a>
+        <a class="logo-tile" href="https://www.researchgate.net/profile/Jules-Flin" target="_blank" rel="noopener">
+          <img src="images/logo-researchgate.png" alt="ResearchGate">
+          <span>ResearchGate</span>
+        </a>
+        <a class="logo-tile" href="fichiers/cv.pdf">
+          <img src="images/logo-cv.png" alt="CV PDF">
+          <span>CV (PDF)</span>
+        </a>
       </div>
     </aside>
 
     <main>
       <h1>Recherche</h1>
+      <p>
+        Mes travaux portent sur les probabilités et le calcul stochastique, avec un intérêt particulier pour les
+        processus stochastiques réfléchis, les problèmes frontière et les systèmes de particules en interaction,
+        au sein de l'<a href="https://iecl.univ-lorraine.fr/" target="_blank" rel="noopener">IECL</a>
+        (<a href="https://www.univ-lorraine.fr/" target="_blank" rel="noopener">Université de Lorraine</a>).
+      </p>
 
-      <h2>Thèse de doctorat</h2>
+      <h2 id="these">Thèse de doctorat</h2>
       <div class="card">
         <p style="margin:0;">
-          <strong>Invariants de Tutte, problèmes frontière et mouvement brownien réfléchi</strong><br>
-          Télécom SudParis — Institut Polytechnique de Paris (laboratoire SAMOVAR), soutenue le 24 septembre 2026.<br>
-          Direction : Sandro Franceschi et Marie Albenque. Jury : Hélène Guérin, Julien Roques (rapporteurs), Alin Bostan (président), Manon Defosseux, Sara Mazzonetto (examinatrices).
+          <strong>« Invariants de Tutte, problèmes frontière et mouvement brownien réfléchi »</strong><br>
+          Soutenue le 24 septembre 2026 à <a href="https://www.telecom-sudparis.eu/" target="_blank" rel="noopener">Télécom SudParis</a>
+          (<a href="https://www.ip-paris.fr/" target="_blank" rel="noopener">Institut Polytechnique de Paris</a>,
+          laboratoire <a href="https://researchportal.ip-paris.fr/fr/organisations/samovar/" target="_blank" rel="noopener">SAMOVAR</a>).<br>
+          Direction : <a href="https://sandrofranceschi.wp.imt.fr" target="_blank" rel="noopener">Sandro Franceschi</a> et
+          <a href="https://www.irif.fr/~malbenque/" target="_blank" rel="noopener">Marie Albenque</a>.<br>
+          Jury / examinatrices : notamment
+          <a href="https://www.polytechnique.edu/annuaire/locherbach-eva" target="_blank" rel="noopener">Eva Löcherbach</a>.
         </p>
       </div>
 
-      <h2>Publications</h2>
-      <ul>
-        <li>
-          <strong>[2]</strong> <em>Reflected Brownian Motion in a wedge: sum-of-exponential absorption probability at the vertex and differential properties</em>, avec Sandro Franceschi. <em>Latin American Journal of Probability and Mathematical Statistics</em>, 21, 1195–1214 (2024).
-        </li>
-        <li>
-          <strong>[1]</strong> <em>Pascal's formulas and vector fields</em>, avec Philippe Chassaing et Alexis Zevio. <em>Electronic Journal of Combinatorics</em>, 32(1) (2025).
-        </li>
-      </ul>
+      <h2>Articles &amp; prépublications</h2>
+      <p style="color:var(--muted);font-size:0.92rem;">Cliquez sur un article pour afficher son résumé (abstract).</p>
 
-      <h2>Prépublications</h2>
-      <ul>
-        <li>
-          <strong>[4]</strong> <em>Degenerate systems of three Brownian particles with asymmetric collisions: invariant measure of gaps</em>, avec Thomas Dreyfus et Sandro Franceschi (2025).
-        </li>
-        <li>
-          <strong>[3]</strong> <em>Stationary distribution of Brownian motion in the half-plane with two-sided reflections</em> (2026).
-        </li>
-      </ul>
+      <details class="pub-item">
+        <summary>
+          Article 1 — Titre à compléter
+          <span class="pub-meta">Avec <a href="https://sandrofranceschi.wp.imt.fr" target="_blank" rel="noopener">Sandro Franceschi</a> et <a href="https://www.irif.fr/~malbenque/" target="_blank" rel="noopener">Marie Albenque</a> · Prépublication / revue</span>
+        </summary>
+        <p class="abstract">
+          Résumé (abstract) à compléter.
+        </p>
+      </details>
 
-      <h2>Travaux en cours</h2>
-      <ul>
-        <li>
-          <em>Beyond dual skew symmetry: sum-of-exponential absorption probability for reflected Brownian motion in an orthant</em> — En préparation.
-        </li>
-      </ul>
+      <details class="pub-item">
+        <summary>
+          Article 2 — Titre à compléter
+          <span class="pub-meta">Avec <a href="https://heleneguerin.github.io" target="_blank" rel="noopener">Hélène Guérin</a> et <a href="https://sites.google.com/site/saramazzonettoweb/?pli=1&authuser=0" target="_blank" rel="noopener">Sara Mazzonetto</a> · Prépublication / revue</span>
+        </summary>
+        <p class="abstract">
+          Résumé (abstract) à compléter.
+        </p>
+      </details>
 
-      <h2>Diffusion scientifique / vulgarisation</h2>
-      <ul>
-        <li>
-          <strong>[5]</strong> <em>Autour du mot de Kolakoski</em>, avec Irène Marcovici. <em>Images des Mathématiques</em>, CNRS (2021).
-        </li>
-      </ul>
+      <details class="pub-item">
+        <summary>
+          Article 3 — Titre à compléter
+          <span class="pub-meta">Avec <a href="https://helios2.mi.parisdescartes.fr/~mdefosse/" target="_blank" rel="noopener">Manon Defosseaux</a> et <a href="https://iecl.univ-lorraine.fr/membre-iecl/zevio-alexis/" target="_blank" rel="noopener">Alexis Zevio</a> · Prépublication / revue</span>
+        </summary>
+        <p class="abstract">
+          Résumé (abstract) à compléter.
+        </p>
+      </details>
 
-      <h2>Expériences de recherche pré-doctorales</h2>
-      <ul>
-        <li><strong>Printemps 2023</strong> (Télécom SudParis) : Stage de recherche — <em>Invariants de Tutte et processus stochastiques</em> (enc. Sandro Franceschi).</li>
-        <li><strong>Printemps 2021</strong> (IECL) : TER — <em>Chaînes de Markov sur les triangles combinatoires</em> (enc. Philippe Chassaing).</li>
-        <li><strong>Printemps 2020</strong> (IECL) : Stage d'initiation à la recherche — <em>Autour du mot de Kolakoski</em> (enc. Irène Marcovici).</li>
-      </ul>
+      <h2>Collaborations &amp; collègues</h2>
+      <div class="card">
+        <ul style="margin:0;padding-left:1.2rem;">
+          <li><a href="https://sandrofranceschi.wp.imt.fr" target="_blank" rel="noopener">Sandro Franceschi</a></li>
+          <li><a href="https://www.irif.fr/~malbenque/" target="_blank" rel="noopener">Marie Albenque</a></li>
+          <li><a href="https://www.polytechnique.edu/annuaire/locherbach-eva" target="_blank" rel="noopener">Eva Löcherbach</a></li>
+          <li><a href="https://heleneguerin.github.io" target="_blank" rel="noopener">Hélène Guérin</a></li>
+          <li><a href="https://math.univ-lyon1.fr/~roques/" target="_blank" rel="noopener">Julien Roques</a></li>
+          <li><a href="https://specfun.inria.fr/bostan/index-en.html" target="_blank" rel="noopener">Alin Bostan</a></li>
+          <li><a href="https://sites.google.com/site/saramazzonettoweb/?pli=1&authuser=0" target="_blank" rel="noopener">Sara Mazzonetto</a></li>
+          <li><a href="https://helios2.mi.parisdescartes.fr/~mdefosse/" target="_blank" rel="noopener">Manon Defosseaux</a></li>
+          <li><a href="https://www.researchgate.net/profile/Philippe-Chassaing" target="_blank" rel="noopener">Philippe Chassaing</a></li>
+          <li><a href="https://iecl.univ-lorraine.fr/membre-iecl/zevio-alexis/" target="_blank" rel="noopener">Alexis Zevio</a></li>
+          <li><a href="https://sites.google.com/site/thomasdreyfusmaths/" target="_blank" rel="noopener">Thomas Dreyfus</a></li>
+        </ul>
+      </div>
 
-      <h2>Exposés à des séminaires</h2>
-      <ul>
-        <li><strong>Nov. 2026</strong> — IECL (Nancy) : <em>Invariants de Tutte dans l'étude d'un système de particules en interaction</em>.</li>
-        <li><strong>Juin 2026</strong> — Institut Camille Jordan (Lyon) : <em>Méthode des invariants de Tutte pour l'étude d'un processus stochastique continu</em>.</li>
-        <li><strong>Mars 2026</strong> — SamDoc, SAMOVAR (Évry-Courcouronnes) : <em>Some problems concerning the invariant measure of Reflected Brownian Motion in the quarter plane</em>.</li>
-        <li><strong>Fév. 2026</strong> — IRIF (Paris) : <em>Invariants de Tutte : de l'énumération aux browniens réfléchis</em>.</li>
-        <li><strong>Janv. 2026</strong> — LAREMA (Angers) &amp; IMT (Toulouse) : <em>Invariants de Tutte : de l'énumération aux browniens réfléchis</em>.</li>
-        <li><strong>Juin 2025</strong> — LTCI-SAMOVAR (Palaiseau) &amp; LPSM (Paris) : <em>Nature algébrico-différentielle / algebraic and differential nature of the Laplace transform of the invariant measure of a reflected Brownian motion in the quadrant</em>.</li>
-        <li><strong>Mai 2025</strong> — Poitiers : <em>Méthode des invariants de Tutte et particules browniennes en interaction</em>.</li>
-        <li><strong>Fév. 2024</strong> — IECL (Nancy) &amp; LAREMA (Angers) : <em>Absorption du mouvement brownien réfléchi dans un cône et invariants de Tutte</em>.</li>
-        <li><strong>Mars 2023</strong> — IECL (Nancy) : <em>Formules de Pascal et champs de vecteurs</em> (avec Philippe Chassaing).</li>
-      </ul>
-
-      <h2>Rencontres &amp; colloques</h2>
-      <ul>
-        <li><strong>Mars 2026</strong> — Journées ALÉA (CIRM, Marseille).</li>
-        <li><strong>Fév. 2026</strong> — Journées Combinatoires de Bordeaux (LaBRI) ; Journée doctorants du SAMOVAR (poster : <em>Brownian particles interacting through their ranks</em>).</li>
-        <li><strong>Nov. 2025</strong> — Journées Probabilités et Statistique (IECL, Nancy).</li>
-        <li><strong>Sept. 2025</strong> — Colloque Jeunes Probabilistes et Statisticiens (exposé).</li>
-        <li><strong>Avril 2025</strong> — <em>Un quart de siècle pour un quart de plan</em> (IMéRA, Marseille, exposé).</li>
-        <li><strong>Mars 2025</strong> — Journées ALÉA (CIRM, Marseille, exposé).</li>
-        <li><strong>Nov. 2023</strong> — Cargèse (exposé).</li>
-        <li><strong>Juin 2023</strong> — 21st INFORMS Applied Probability Society Conference (Nancy).</li>
-        <li><strong>Avril 2023</strong> — <em>40 years of reflected Brownian motion</em> (Roscoff, poster).</li>
-        <li><strong>Mars 2023</strong> — Journées ALÉA (CIRM, Marseille, staff).</li>
-      </ul>
+      <h2>Exposés &amp; vulgarisation</h2>
+      <div class="card">
+        <p style="margin:0;">
+          Séminaires, journées d'équipe et actions de diffusion à l'<a href="https://iecl.univ-lorraine.fr/" target="_blank" rel="noopener">IECL</a> et dans le cadre de la vie doctorale.
+        </p>
+      </div>
     </main>
   </div>
 </body>
