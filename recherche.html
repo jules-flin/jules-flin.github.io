@@ -7,6 +7,15 @@
   <title>Recherche — Jules Flin</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239e1b24'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23fff'%3EJF%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <style>
     .sidebar .logo-grid {
       grid-template-columns: 1fr;
@@ -138,8 +147,8 @@
           <a href="https://math.univ-lyon1.fr/~roques/" target="_blank" rel="noopener">Julien Roques</a> (rapporteurs),
           <a href="https://specfun.inria.fr/bostan/index-en.html" target="_blank" rel="noopener">Alin Bostan</a> (président),
           <a href="https://helios2.mi.parisdescartes.fr/~mdefosse/" target="_blank" rel="noopener">Manon Defosseaux</a>,
-          <a href="https://sites.google.com/site/saramazzonettoweb/?pli=1&authuser=0" target="_blank" rel="noopener">Sara Mazzonetto</a> et
-          <a href="https://www.polytechnique.edu/annuaire/locherbach-eva" target="_blank" rel="noopener">Eva Löcherbach</a> (examinatrices).
+          <a href="https://www.polytechnique.edu/annuaire/locherbach-eva" target="_blank" rel="noopener">Eva Löcherbach</a> et
+          <a href="https://sites.google.com/site/saramazzonettoweb/?pli=1&authuser=0" target="_blank" rel="noopener">Sara Mazzonetto</a> (examinatrices).
         </p>
       </div>
 
@@ -151,11 +160,11 @@
           <span class="pub-meta">
             Avec <a href="https://www.researchgate.net/profile/Philippe-Chassaing" target="_blank" rel="noopener">Philippe Chassaing</a> et
             <a href="https://iecl.univ-lorraine.fr/membre-iecl/zevio-alexis/" target="_blank" rel="noopener">Alexis Zevio</a>
-            · <em>Electronic Journal of Combinatorics</em>, 32(1) (2025) · arXiv:2210.11814
+            · <em>Electronic Journal of Combinatorics</em>, 32(1) (2025) · <a href="https://arxiv.org/abs/2210.11814" target="_blank" rel="noopener">arXiv:2210.11814</a>
           </span>
         </summary>
         <p class="abstract">
-          We consider four examples of combinatorial triangles (T(n, k))_{0&lt;=k&lt;=n} (Pascal, Stirling of both types, Euler) : through saddle-point asymptotics, their \emph{Pascal's formulas} define four vector fields, together with their field lines that turn out to be the conjectured limit of sample paths of four well known Markov chains. We prove this asymptotic behaviour in three of the four cases.
+          Saddle-point asymptotics of four combinatorial triangles $(T(n,k))_{0 \le k \le n}$ (Pascal, Stirling of both kinds, and Euler) yield four vector fields whose integral curves describe conjectured sample-path limits of classical Markov chains, proved here in three of the four cases.
         </p>
       </details>
 
@@ -164,11 +173,11 @@
           [2] Reflected Brownian Motion in a wedge: sum-of-exponential absorption probability at the vertex and differential properties
           <span class="pub-meta">
             Avec <a href="https://sandrofranceschi.wp.imt.fr" target="_blank" rel="noopener">Sandro Franceschi</a>
-            · <em>Latin American Journal of Probability and Mathematical Statistics</em> (ALEA), 21, 1195-1214 (2024) · arXiv:2403.12661
+            · <em>Latin American Journal of Probability and Mathematical Statistics</em> (ALEA), 21, 1195-1214 (2024) · <a href="https://arxiv.org/abs/2403.12661" target="_blank" rel="noopener">arXiv:2403.12661</a>
           </span>
         </summary>
         <p class="abstract">
-          We study a Brownian motion with drift in a wedge of angle beta which is obliquely reflected on each edge along angles epsilon and delta. We assume that the classical parameter alpha = (delta + epsilon - pi) / beta is greater than 1 and we focus on transient cases where the process can be either absorbed at the vertex or escape to infinity. We show that alpha in N* is a necessary and sufficient condition for the absorption probability, seen as a function of the starting point, to be written as a finite sum of terms of exponential product form. In such cases, we give expressions for the absorption probability and its Laplace transform. When alpha in Z + (pi / beta) Z we find explicit D-algebraic expression for the Laplace transform. Our results rely on Tutte's invariant method and on a recursive compensation approach.
+          For a transient drifted Brownian motion in a wedge of angle $\beta$ with oblique reflection angles $\varepsilon$ and $\delta$ satisfying $\alpha = \frac{\delta + \varepsilon - \pi}{\beta} &gt; 1$, we prove that the absorption probability at the vertex is a finite sum of exponential products if and only if $\alpha \in \mathbb{N}^*$, and derive explicit D-algebraic Laplace transforms when $\alpha \in \mathbb{Z} + \frac{\pi}{\beta}\mathbb{Z}$ via Tutte's invariant method and recursive compensation.
         </p>
       </details>
 
@@ -178,11 +187,11 @@
         <summary>
           [3] Stationary distribution of Brownian motion in the half-plane with two-sided reflections
           <span class="pub-meta">
-            Jules Flin (2026) · arXiv:2604.27951
+            Jules Flin (2026) · <a href="https://arxiv.org/abs/2604.27951" target="_blank" rel="noopener">arXiv:2604.27951</a>
           </span>
         </summary>
         <p class="abstract">
-          We investigate the unique stationary measure of a positive recurrent reflecting Brownian motion in the upper half-plane, where the direction of reflection is constant on each half-axis. The Laplace transform of the stationary distribution is characterized by a functional equation, whose resolution is reduced to solving a discontinuous Riemann boundary value problem. By applying the Sokhotski-Plemelj formulas, we derive an explicit expression for the Laplace transform. Finally, we establish the local behavior of the stationary density at the origin and its asymptotics along the boundary axes using Tauberian theorems and asymptotic analysis.
+          We characterize the Laplace transform of the unique stationary measure of a positive recurrent reflected Brownian motion in the upper half-plane with constant reflection directions on each half-axis by reducing a functional equation to a discontinuous Riemann boundary value problem solved via Sokhotski-Plemelj formulas, yielding local and boundary asymptotics of the stationary density.
         </p>
       </details>
 
@@ -192,11 +201,11 @@
           <span class="pub-meta">
             Avec <a href="https://sites.google.com/site/thomasdreyfusmaths/" target="_blank" rel="noopener">Thomas Dreyfus</a> et
             <a href="https://sandrofranceschi.wp.imt.fr" target="_blank" rel="noopener">Sandro Franceschi</a>
-            · Prépublication (2025) · arXiv:2510.01807
+            · Prépublication (2025) · <a href="https://arxiv.org/abs/2510.01807" target="_blank" rel="noopener">arXiv:2510.01807</a>
           </span>
         </summary>
         <p class="abstract">
-          We consider a degenerate system of three Brownian particles undergoing asymmetric collisions. We study the gap process of this system and focus on its invariant measure. The gap process is described as an obliquely reflected degenerate Brownian motion in a quadrant. For all possible parameter cases, we compute the Laplace transform of the invariant measure, and fully characterize the conditions under which it belongs to the following classes: rational, algebraic, differentially finite, or differentially algebraic. We also derive explicit formulas for the invariant measure on the boundary of the quadrant, expressed in terms of a Theta-like function, to which we apply a polynomial differential operator. In this study, we introduce a new parameter called gamma (along with two additional parameters gamma_1 and gamma_2) which governs many properties of the degenerate process. This parameter is reminiscent of the famous parameter alpha introduced by Varadhan and Williams (and the two parameters alpha_1 and alpha_2 recently introduced by Bousquet-Mélou et al.) to study nondegenerate reflected Brownian motion in a wedge. To establish our main results we start from a kernel functional equation characterizing the Laplace transform of the invariant measure. By an analytic approach, we establish a finite difference equation satisfied by the Laplace transform. Then, using certain so-called decoupling functions, we apply Tutte's invariant approach to solve the equation via conformal gluing functions. Finally, difference Galois theory and exhaustive study allows us to find necessary and sufficient conditions for the Laplace transform to belong to the specified function hierarchy.
+          Studying the gap process of three Brownian particles with asymmetric collisions as a degenerate obliquely reflected Brownian motion in a quadrant, we compute the Laplace transform of its invariant measure and classify when it is rational, algebraic, D-finite, or D-algebraic in terms of a new parameter $\gamma$ (with $\gamma_1, \gamma_2$), using Tutte's invariant method, decoupling functions, and difference Galois theory.
         </p>
       </details>
 
@@ -210,7 +219,7 @@
           </span>
         </summary>
         <p class="abstract">
-          Generalization of sum-of-exponential absorption probability results for reflected Brownian motion in an orthant beyond dual skew symmetry.
+          Extension of sum-of-exponential absorption probability results for reflected Brownian motion in an orthant beyond the dual skew symmetry regime.
         </p>
       </details>
 
